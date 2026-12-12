@@ -18,7 +18,7 @@ Abre em http://localhost:5173 e atualiza sozinho quando um arquivo muda.
 npm run build
 ```
 
-O resultado fica na pasta **`dist/`**. É ela (e só ela) que sobe no Netlify.
+O resultado fica na pasta **`dist/`**. No GitHub, a publicação é automática: cada envio (push) para a branch main monta o site e publica em https://riquelme024i-ske.github.io/socafofo/ (GitHub Actions). Para o Netlify, só a pasta dist/ sobe.
 Ela já leva o `_headers` (cabeçalhos de segurança), as fotos de `public/img/` e a página `privacidade.html`.
 
 Para conferir o build antes de subir: `npx vite preview` (abre em http://localhost:4173).
