@@ -363,7 +363,7 @@ export const ATLETAS: Atleta[] = [
     lider: false,
     foto: {
       src: 'img/alemao.jpg',
-      alt: 'Guilherme "Alemão" Ribeiro numa luta de jiu-jítsu, de quimono, diante do árbitro',
+      alt: 'Guilherme "Alemão" Ribeiro de pé, de quimono preto, numa luta de jiu-jítsu diante do árbitro',
       largura: 800,
       altura: 1201,
       foco: '62% 45%',
