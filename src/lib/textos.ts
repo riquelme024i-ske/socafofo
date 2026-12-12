@@ -27,7 +27,7 @@ export const TEXTOS = {
   construcaoNota: 'Os dados dele ainda estão na pesagem.',
   reporter: 'Repórter',
   daEquipe: ' da equipe.',
-  equipeDo: 'Equipe do ',
+  rodapeEquipe: 'Equipe de lutas do Money Moicano MMA',
   abrirMenu: 'Abrir menu',
   fecharMenu: 'Fechar menu',
   piadaMenu: 'Sem luva de pelica.',

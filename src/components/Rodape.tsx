@@ -13,7 +13,7 @@ export default function Rodape({ inerte = false }: { inerte?: boolean }) {
         <p className="font-display text-display-m leading-none">
           <Marca />
         </p>
-        <p className="text-fumaca">{TEXTOS.equipeDo + EQUIPE.eventos.join(' e do ')}</p>
+        <p className="text-fumaca">{TEXTOS.rodapeEquipe}</p>
         {lider && <ListaRedes redes={lider.redes} />}
         <p className="micro text-cinza">
           {TEXTOS.credito} © {ANO}
