@@ -117,7 +117,7 @@ export const EQUIPE: Equipe = {
   agenda: [
     { evento: 'Money Moicano MMA 1', data: '2026-05' },
     { evento: 'Contender Crimes 1', data: '2026-07-28' },
-    { evento: 'Contender Crimes 2', data: '2026-10-01' },
+    { evento: 'Contender Crimes 2', data: '2026-12-02' },
     { evento: 'Money Moicano MMA 2', data: '2026-12-05' },
     { evento: 'Money Moicano MMA 3', data: null },
     { evento: 'Contender Crimes 3', data: null },
@@ -302,7 +302,7 @@ export const ATLETAS: Atleta[] = [
     lutas: [
       {
         evento: 'Contender Crimes 2',
-        data: '2026-10-01',
+        data: '2026-12-02',
         local: null,
         categoria: null,
         adversario: 'Strickland "Surdo"',
@@ -344,7 +344,7 @@ export const ATLETAS: Atleta[] = [
     lutas: [
       {
         evento: 'Contender Crimes 2',
-        data: '2026-10-01',
+        data: '2026-12-02',
         local: null,
         categoria: null,
         adversario: 'Kazzu',
@@ -399,7 +399,7 @@ export const ATLETAS: Atleta[] = [
     lutas: [
       {
         evento: 'Contender Crimes 2',
-        data: '2026-10-01',
+        data: '2026-12-02',
         local: null,
         categoria: null,
         adversario: 'Billy Boxta',
@@ -470,7 +470,7 @@ export const ATLETAS: Atleta[] = [
     lutas: [
       {
         evento: 'Contender Crimes 2',
-        data: '2026-10-01',
+        data: '2026-12-02',
         local: null,
         categoria: null,
         adversario: 'Ian Viking',
