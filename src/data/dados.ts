@@ -298,7 +298,22 @@ export const ATLETAS: Atleta[] = [
     revanche: null,
     tituloEquipe: null,
     redes: [{ rede: 'instagram', usuario: 'billyboxta', url: 'https://www.instagram.com/billyboxta/' }],
-    lutas: [],
+    // Dono, 12/12/2026: Billy e Strickland lutaram entre si no Contender Crimes. Resultado pelos cartéis (Billy 0-1-0, Strickland 1-0-0).
+    lutas: [
+      {
+        evento: 'Contender Crimes',
+        data: null,
+        local: null,
+        categoria: null,
+        adversario: 'Strickland "Surdo"',
+        resultado: 'derrota',
+        metodo: null,
+        round: null,
+        tempo: null,
+        nota: 'Luta entre colegas de equipe.',
+        fonte: null,
+      },
+    ],
   },
   {
     id: 'renan',
@@ -325,7 +340,35 @@ export const ATLETAS: Atleta[] = [
     revanche: 'equipe do Poço',
     tituloEquipe: null,
     redes: [{ rede: 'instagram', usuario: 'renan_petista', url: 'https://www.instagram.com/renan_petista/' }],
-    lutas: [],
+    // Dono, 12/12/2026 (por voz): as duas derrotas do cartel 0-2-0 foram no Contender Crimes 1 (adversário que ele não lembra) e no 2 (contra o Kazu).
+    lutas: [
+      {
+        evento: 'Contender Crimes 2',
+        data: '2026-10-01',
+        local: null,
+        categoria: null,
+        adversario: 'Kazu',
+        resultado: 'derrota',
+        metodo: null,
+        round: null,
+        tempo: null,
+        nota: null,
+        fonte: null,
+      },
+      {
+        evento: 'Contender Crimes 1',
+        data: '2026-07-28',
+        local: null,
+        categoria: null,
+        adversario: null,
+        resultado: 'derrota',
+        metodo: null,
+        round: null,
+        tempo: null,
+        nota: null,
+        fonte: null,
+      },
+    ],
   },
   {
     id: 'strickland',
@@ -352,7 +395,22 @@ export const ATLETAS: Atleta[] = [
     revanche: null,
     tituloEquipe: null,
     redes: [{ rede: 'instagram', usuario: 'stricklandsurdo', url: 'https://www.instagram.com/stricklandsurdo/' }],
-    lutas: [],
+    // Dono, 12/12/2026: Strickland e Billy lutaram entre si no Contender Crimes. Resultado pelos cartéis (Strickland 1-0-0, Billy 0-1-0).
+    lutas: [
+      {
+        evento: 'Contender Crimes',
+        data: null,
+        local: null,
+        categoria: null,
+        adversario: 'Billy Boxta',
+        resultado: 'vitoria',
+        metodo: null,
+        round: null,
+        tempo: null,
+        nota: 'Luta entre colegas de equipe.',
+        fonte: null,
+      },
+    ],
   },
   {
     // Adicionado pelo dono em 12/12/2026. Dados do perfil oficial (moneymoicanomma.com.br/lutadores/guilherme-alemao-ribeiro).
@@ -408,6 +466,21 @@ export const ATLETAS: Atleta[] = [
     revanche: null,
     tituloEquipe: null,
     redes: [{ rede: 'instagram', usuario: 'breuandrademma', url: 'https://www.instagram.com/breuandrademma/' }],
-    lutas: [],
+    // Dono, 12/12/2026: a derrota do cartel foi no Contender Crimes 2, contra Ian Viking (nome digitado pelo dono).
+    lutas: [
+      {
+        evento: 'Contender Crimes 2',
+        data: '2026-10-01',
+        local: null,
+        categoria: null,
+        adversario: 'Ian Viking',
+        resultado: 'derrota',
+        metodo: null,
+        round: null,
+        tempo: null,
+        nota: null,
+        fonte: null,
+      },
+    ],
   },
 ]
