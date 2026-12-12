@@ -373,7 +373,7 @@ export const ATLETAS: Atleta[] = [
     alturaCm: 184,
     estilos: ['Jiu-jítsu', 'Muay Thai'],
     anosTreino: null,
-    cartel: null,
+    cartel: { vitorias: 0, derrotas: 0, empates: 0, tipo: null, nota: null }, // confirmado pelo dono 12/12/2026
     bio: 'Estreante no MMA e amante da resenha. Quer bater em cachorro morto e morrer no gás.',
     titulos: [],
     destaque: null,
@@ -401,7 +401,7 @@ export const ATLETAS: Atleta[] = [
     alturaCm: 181,
     estilos: ['Judô', 'Jiu-jítsu', 'Muay Thai', 'Boxe'],
     anosTreino: null,
-    cartel: null,
+    cartel: { vitorias: 0, derrotas: 1, empates: 0, tipo: null, nota: 'contando o Contender Crimes' }, // confirmado pelo dono 12/12/2026
     bio: 'O defunto dos tribunais.',
     titulos: [],
     destaque: null,
