@@ -402,7 +402,7 @@ export const ATLETAS: Atleta[] = [
     estilos: ['Judô', 'Jiu-jítsu', 'Muay Thai', 'Boxe'],
     anosTreino: null,
     cartel: null,
-    bio: 'O problema dos tribunais.',
+    bio: 'Apanhou tanto no Contender que já foi enterrado. Agora está voltando do caixão.',
     titulos: [],
     destaque: null,
     revanche: null,
