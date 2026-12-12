@@ -1,0 +1,357 @@
+/*
+ * dados.ts: SÓ dados (e os tipos deles). Nenhuma lógica aqui.
+ * Porte fiel de socafofo/js/dados.js. Fonte única: _info/atletas.md.
+ * Desconhecido = null (ou []). Nunca inventar.
+ * O nome da equipe existe UMA única vez em todo o código: EQUIPE.nome.
+ */
+
+/** Resultado de uma luta. 'pendente' = resultado ainda não confirmado (vira o selo EM BREVE). */
+export type Resultado = 'vitoria' | 'derrota' | 'empate' | 'pendente'
+
+export type RedeSocial = 'x' | 'instagram'
+
+export interface Rede {
+  rede: RedeSocial
+  usuario: string
+  /** Sempre https:// (o site ignora qualquer outro esquema). */
+  url: string
+}
+
+export interface Foto {
+  /** Caminho relativo à pasta public/ (ex.: 'img/gatti.jpg'). */
+  src: string
+  alt: string
+  largura: number
+  altura: number
+  /** Ponto focal para object-position (ex.: '50% 25%'). */
+  foco: string | null
+}
+
+export interface Cartel {
+  vitorias: number
+  derrotas: number
+  empates: number
+  tipo: string | null
+  nota: string | null
+}
+
+export interface Luta {
+  evento: string | null
+  /** 'AAAA-MM-DD', 'AAAA-MM' ou null. */
+  data: string | null
+  local: string | null
+  categoria: string | null
+  adversario: string | null
+  resultado: Resultado
+  metodo: string | null
+  round: number | null
+  /** 'M:SS' */
+  tempo: string | null
+  nota: string | null
+  fonte: string | null
+}
+
+export interface Atleta {
+  id: string
+  nome: string
+  apelido: string | null
+  alcunha: string | null
+  lider: boolean
+  foto: Foto
+  cidade: string | null
+  uf: string | null
+  alturaCm: number | null
+  /** Categoria de peso (ex.: 'Peso-leve (70 kg)'). Opcional: só quando verificada. */
+  categoria?: string | null
+  /** Link (https) da fonte da categoria. */
+  categoriaFonte?: string | null
+  estilos: string[]
+  anosTreino: Record<string, number> | null
+  cartel: Cartel | null
+  bio: string | null
+  titulos: string[]
+  destaque: string | null
+  revanche: string | null
+  /** Título da equipe: o site completa com EQUIPE.nome ('O maior' + nome). */
+  tituloEquipe: string | null
+  redes: Rede[]
+  lutas: Luta[]
+}
+
+export interface EventoAgenda {
+  evento: string
+  /** 'AAAA-MM-DD', 'AAAA-MM' ou null (= em breve). */
+  data: string | null
+}
+
+export interface PessoaMidia {
+  id: string
+  nome: string
+  funcao: string
+  /** Cidade e UF. Opcionais: só quando verificadas. */
+  cidade?: string | null
+  uf?: string | null
+  nota: string | null
+  foto: Foto
+  redes: Rede[]
+}
+
+export interface Equipe {
+  nome: string
+  slogan: string
+  descricao: string
+  /** id do atleta líder. */
+  lider: string
+  eventos: string[]
+  agenda: EventoAgenda[]
+  midia: PessoaMidia[]
+}
+
+export const EQUIPE: Equipe = {
+  nome: 'SOCA FOFO',
+  slogan: 'Metade do nome é fofo. A outra metade bate.',
+  descricao: 'A equipe do Riquelme “Nada Fofo” no Money Moicano MMA e no Contender Crimes.',
+  lider: 'riquelme',
+  eventos: ['Money Moicano MMA', 'Contender Crimes'],
+  // Agenda do ticker (atletas.md, "Contexto dos eventos"). data: 'AAAA-MM-DD', 'AAAA-MM' ou null (= em breve).
+  agenda: [
+    { evento: 'Money Moicano MMA 1', data: '2026-05' },
+    { evento: 'Contender Crimes 1', data: '2026-07-28' },
+    { evento: 'Contender Crimes 2', data: '2026-10-01' },
+    { evento: 'Money Moicano MMA 2', data: '2026-12-05' },
+    { evento: 'Money Moicano MMA 3', data: null },
+    { evento: 'Contender Crimes 3', data: null },
+  ],
+  midia: [
+    {
+      id: 'lemmos',
+      nome: 'Lemos',
+      funcao: 'Repórter de MMA',
+      // Perfil oficial do evento (moneymoicanomma.com.br/lutadores/jose-lemos-neto), _info/pesquisa-atletas-2.md.
+      cidade: 'Curitiba',
+      uf: 'PR',
+      nota: 'O cinturão é réplica. A marra é original.',
+      foto: {
+        src: 'img/lemmos.jpg',
+        alt: 'Lemos, repórter da equipe, segurando um cinturão réplica do UFC',
+        largura: 1016,
+        altura: 1600,
+        foco: '45% 40%',
+      },
+      redes: [{ rede: 'instagram', usuario: 'lemosmma', url: 'https://www.instagram.com/lemosmma/' }],
+    },
+  ],
+}
+
+export const ATLETAS: Atleta[] = [
+  {
+    id: 'riquelme',
+    nome: 'Riquelme Andrade',
+    apelido: 'Fofo',
+    alcunha: 'Nada Fofo',
+    lider: true,
+    foto: {
+      src: 'img/riquelme.jpg',
+      alt: 'Riquelme "Fofo" Andrade de perfil na arena, com camisa preta e vermelha',
+      largura: 810, // recortada: sem a seta do carrossel do Instagram
+      altura: 843,
+      foco: '55% 35%',
+    },
+    cidade: 'Guarulhos',
+    uf: 'SP',
+    alturaCm: 190,
+    estilos: ['Jiu-jítsu', 'Muay Thai'],
+    anosTreino: null,
+    cartel: { vitorias: 1, derrotas: 0, empates: 0, tipo: 'amador', nota: null },
+    bio: null,
+    titulos: [],
+    destaque: null,
+    revanche: null,
+    tituloEquipe: null,
+    redes: [
+      { rede: 'x', usuario: 'Riquelme_fofo', url: 'https://x.com/Riquelme_fofo' },
+      { rede: 'instagram', usuario: 'riquelme.fofo', url: 'https://www.instagram.com/riquelme.fofo/' },
+    ],
+    lutas: [
+      {
+        evento: 'Money Moicano MMA 1',
+        data: '2026-05',
+        local: 'Academia Cornerman, São Paulo',
+        categoria: null,
+        adversario: 'Kauã Rosemberg',
+        resultado: 'vitoria',
+        metodo: 'TKO (desistência do córner)',
+        round: 2,
+        tempo: '3:00',
+        nota: null,
+        fonte: 'https://www.sherdog.com/events/Money-Moicano-MMA-Money-Moicano-MMA-1-112988',
+      },
+    ],
+  },
+  {
+    id: 'gatti',
+    nome: 'Henrique Gatti',
+    apelido: 'Mortal',
+    alcunha: 'o Pavanato',
+    lider: false,
+    foto: {
+      src: 'img/gatti.jpg',
+      alt: 'Henrique "Mortal" Gatti gritando no cage, de cabelo platinado e calção vermelho',
+      largura: 631,
+      altura: 898,
+      foco: '50% 25%',
+    },
+    cidade: 'São Paulo',
+    uf: 'SP',
+    alturaCm: 175,
+    // Sherdog: Lightweight, 155 lb / 70,31 kg (_info/pesquisa-atletas-2.md).
+    categoria: 'Peso-leve (70 kg)',
+    categoriaFonte: 'https://www.sherdog.com/fighter/Henrique-Gatti-Bargmann-512557',
+    estilos: ['Judô', 'Sumô', 'Boxe', 'Jiu-jítsu', 'Muay Thai'],
+    anosTreino: { 'Judô': 15, 'Sumô': 5, 'Boxe': 2, 'Jiu-jítsu': 2, 'Muay Thai': 1 },
+    cartel: { vitorias: 1, derrotas: 0, empates: 0, tipo: null, nota: 'no Money Moicano MMA (sem contar o Contender Crimes)' },
+    bio: null,
+    titulos: [],
+    destaque: 'A vitória mais rápida da equipe.',
+    revanche: null,
+    // Título da equipe (pedido do dono, 11/12/2026). O site completa com EQUIPE.nome: 'O maior' + nome.
+    tituloEquipe: 'O maior',
+    redes: [{ rede: 'instagram', usuario: 'gattibargmann', url: 'https://www.instagram.com/gattibargmann/' }],
+    lutas: [
+      {
+        evento: 'Money Moicano MMA 2',
+        data: '2026-12-05',
+        local: 'Barra Funda, São Paulo',
+        categoria: 'Peso-leve',
+        adversario: 'Alefe "Arma X"',
+        resultado: 'vitoria',
+        metodo: 'TKO (socos)',
+        round: 1,
+        tempo: '0:11',
+        nota: null,
+        fonte: 'https://www.sherdog.com/events/Money-Moicano-MMA-Money-Moicano-MMA-2-115660',
+      },
+      {
+        evento: 'Contender Crimes',
+        data: null,
+        local: null,
+        categoria: null,
+        adversario: null,
+        resultado: 'pendente',
+        metodo: null,
+        round: null,
+        tempo: null,
+        nota: 'Ele jura que foi a melhor luta do Contender Crimes.',
+        fonte: null,
+      },
+    ],
+  },
+  {
+    id: 'dobrake',
+    nome: "Lucca O'Donnell",
+    apelido: 'DoBrake',
+    alcunha: 'o Irlandês',
+    lider: false,
+    foto: {
+      src: 'img/dobrake.jpg',
+      alt: "Lucca \"DoBrake\" O'Donnell fantasiado de duende irlandês, com a bandeira da Irlanda, numa academia de boxe",
+      largura: 739,
+      altura: 1600,
+      foco: '45% 30%',
+    },
+    cidade: 'São Paulo',
+    uf: 'SP',
+    alturaCm: 179,
+    estilos: ['Muay Thai', 'Boxe', 'Jiu-jítsu'],
+    anosTreino: null,
+    cartel: { vitorias: 1, derrotas: 1, empates: 0, tipo: null, nota: null }, // confirmado pelo dono 11/12/2026
+    bio: 'Fruto de uma vontade irlandesa e último herói da Vila Matilde.',
+    titulos: [],
+    destaque: null,
+    revanche: null,
+    tituloEquipe: null,
+    redes: [{ rede: 'instagram', usuario: 'dobrake_mma', url: 'https://www.instagram.com/dobrake_mma/' }],
+    lutas: [],
+  },
+  {
+    id: 'billy',
+    nome: 'Billy Boxta',
+    apelido: null,
+    alcunha: null,
+    lider: false,
+    foto: {
+      src: 'img/billy.jpg',
+      alt: 'Billy Boxta no vestiário, sendo preparado por alguém de luva preta',
+      largura: 666,
+      altura: 861, // recortada: sem o ícone do Instagram no canto
+      foco: '40% 35%',
+    },
+    cidade: 'Curitiba',
+    uf: 'PR',
+    alturaCm: 185,
+    estilos: ['Muay Thai'],
+    anosTreino: null,
+    cartel: { vitorias: 0, derrotas: 1, empates: 0, tipo: null, nota: 'contando o Contender Crimes' },
+    bio: null,
+    titulos: ['Campeão de Just Dance 2015', 'Campeão da Escola Municipal de Xadrez 2008'],
+    destaque: null,
+    revanche: null,
+    tituloEquipe: null,
+    redes: [{ rede: 'instagram', usuario: 'billyboxta', url: 'https://www.instagram.com/billyboxta/' }],
+    lutas: [],
+  },
+  {
+    id: 'renan',
+    nome: 'Renan',
+    apelido: 'Petista',
+    alcunha: null,
+    lider: false,
+    foto: {
+      src: 'img/renan.jpg',
+      alt: 'Renan "Petista" no cage, tatuado e de luvas',
+      largura: 748, // recortada: sem a seta do carrossel do Instagram
+      altura: 867,
+      foco: '50% 35%',
+    },
+    cidade: 'Votorantim',
+    uf: 'SP',
+    alturaCm: null, // A CONFIRMAR (atletas.md): o perfil diz 1,70 m, o dono acha ~1,85 m. Não mostrar até confirmar.
+    estilos: [],
+    anosTreino: null,
+    cartel: { vitorias: 0, derrotas: 2, empates: 0, tipo: null, nota: 'contando o Contender Crimes' },
+    bio: null,
+    titulos: [],
+    destaque: 'Sangue nos olhos, atrás da revanche.',
+    revanche: 'equipe do Poço',
+    tituloEquipe: null,
+    redes: [{ rede: 'instagram', usuario: 'renan_petista', url: 'https://www.instagram.com/renan_petista/' }],
+    lutas: [],
+  },
+  {
+    id: 'strickland',
+    nome: 'Strickland',
+    apelido: 'Surdo',
+    alcunha: null,
+    lider: false,
+    foto: {
+      src: 'img/strickland.jpg',
+      alt: 'Strickland "Surdo" sorrindo com protetor bucal, sem camisa e com luvas de MMA',
+      largura: 261,
+      altura: 457,
+      foco: '50% 30%',
+    },
+    cidade: 'São Paulo', // informado pelo dono 11/12/2026
+    uf: 'SP',
+    alturaCm: null,
+    estilos: [],
+    anosTreino: null,
+    cartel: { vitorias: 1, derrotas: 0, empates: 0, tipo: null, nota: 'contando o Contender Crimes' },
+    bio: null,
+    titulos: [],
+    destaque: null,
+    revanche: null,
+    tituloEquipe: null,
+    redes: [{ rede: 'instagram', usuario: 'stricklandsurdo', url: 'https://www.instagram.com/stricklandsurdo/' }],
+    lutas: [],
+  },
+]

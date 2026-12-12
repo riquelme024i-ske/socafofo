@@ -1,0 +1,1300 @@
+/* =========================================================
+   index.css: Tailwind 4 + tokens do design.md + componentes do site.
+   Ordem: 1 tailwind/tokens · 2 base · 3 fundo interativo · 4 componentes
+          5 hover (ponteiro fino) · 6 movimento reduzido
+   Cores: só preto, roxo, rosa avermelhado e neutros frios (design.md 2.1).
+   Fluidez: só transform/opacity animados; nada de blur nem backdrop-filter.
+   ========================================================= */
+@import 'tailwindcss';
+
+/* ---------- 1. Tokens (design.md) ---------- */
+@theme {
+  /* Paleta fechada: apaga as cores padrão do Tailwind para ninguém usar verde/azul/amarelo por engano. */
+  --color-*: initial;
+  --color-preto: #050407; /* Preto Cage */
+  --color-lona: #0e0c12; /* Lona */
+  --color-grade: #26232e; /* Grade */
+  --color-roxo: #5b21b6; /* Roxo Moicano */
+  --color-roxo-noite: #1e0b3c; /* Roxo Noite */
+  --color-roxo-neon: #a78bfa; /* Roxo Neon (texto/ícone sobre escuro) */
+  --color-rosa: #f43f5e; /* Rosa Soco */
+  --color-rosa-sangue: #be123c; /* Rosa Sangue (fundo com texto branco) */
+  --color-texto: #f4f4f6; /* Branco Quebrado */
+  --color-fumaca: #b6b6c1; /* Cinza Fumaça */
+  --color-cinza: #8e8e9a; /* Cinza Cinza */
+  --color-branco: #ffffff; /* só sobre Roxo Moicano / Rosa Sangue */
+
+  --font-*: initial;
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-texto: 'Barlow', system-ui, Arial, sans-serif;
+
+  /* Pontos de quebra do design.md (4): 600, 960 e 1280 px */
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 37.5rem;
+  --breakpoint-desktop: 60rem;
+  --breakpoint-largo: 80rem;
+
+  /* Escala tipográfica fluida (design.md 3.1) */
+  --text-display-xl: clamp(3.5rem, 1.54rem + 8.7vw, 8rem);
+  --text-display-xl--line-height: 0.85;
+  --text-display-l: clamp(2.5rem, 1.63rem + 3.9vw, 4.5rem);
+  --text-display-l--line-height: 0.95;
+  --text-display-m: clamp(1.75rem, 1.42rem + 1.3vw, 2.5rem);
+  --text-display-m--line-height: 1;
+  --text-display-s: clamp(1.25rem, 1.14rem + 0.43vw, 1.5rem);
+  --text-display-s--line-height: 1.1;
+  --text-body-l: clamp(1.125rem, 1.07rem + 0.22vw, 1.25rem);
+  --text-body-l--line-height: 1.5;
+  --text-label: clamp(0.8125rem, 0.8rem + 0.07vw, 0.875rem);
+  --text-label--line-height: 1.2;
+  --text-micro: 0.8125rem;
+  --text-micro--line-height: 1.4;
+
+  --ease-soco: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  /* Derivados (transparências, degradês e texturas) */
+  --luz-roxa: rgb(91 33 182 / 0.55);
+  --luz-rosa: rgb(244 63 94 / 0.22);
+  --degrade-marra: linear-gradient(135deg, var(--color-roxo), var(--color-rosa));
+  --degrade-noite: linear-gradient(180deg, var(--color-preto), var(--color-roxo-noite));
+  --degrade-foto: linear-gradient(165deg, var(--color-roxo) 0%, var(--color-roxo-noite) 55%, var(--color-preto) 100%);
+  --degrade-brilho: conic-gradient(var(--color-rosa), var(--color-roxo) 18%, var(--color-preto) 32%, var(--color-roxo) 46%, var(--color-rosa) 60%, var(--color-rosa-sangue) 80%, var(--color-rosa));
+  /* malha do octógono (cerca em losango), ladrilho de 40 px: o parallax anda em múltiplos de 40 */
+  --malha-cage: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M20 0L40 20L20 40L0 20Z' fill='none' stroke='%23F4F4F6' stroke-opacity='.07'/%3E%3C/svg%3E");
+  --malha-cage-grande: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 0L120 60L60 120L0 60Z' fill='none' stroke='%23A78BFA' stroke-opacity='.06' stroke-width='1.5'/%3E%3C/svg%3E");
+  /* granulado (ruído SVG, sem cor) */
+  --ruido: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --cabecalho-h: 56px;
+  --margem: 20px;
+  --corte: 7vw; /* ~4° no celular */
+  --secao-espaco: 4rem;
+  --transicao: 200ms ease-out;
+}
+
+@media (max-width: 22.4rem) {
+  :root { --margem: 16px; }
+}
+@media (min-width: 37.5rem) {
+  :root { --margem: 32px; }
+}
+@media (min-width: 60rem) {
+  :root {
+    --margem: 48px;
+    --cabecalho-h: 64px;
+    --corte: 5.24vw; /* ~3° no desktop */
+    --secao-espaco: 6rem;
+  }
+}
+
+/* ---------- 2. Base ---------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--cabecalho-h) + 8px);
+    background-color: var(--color-preto);
+  }
+
+  body {
+    color: var(--color-texto);
+    font-family: var(--font-texto);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* granulado leve por cima da página inteira (parado). É o único granulado de tela cheia. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: var(--ruido);
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 90;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-roxo-neon);
+    outline-offset: 3px;
+  }
+
+  /* Menu do celular aberto: o body fica fixo (funciona também no iOS) e a posição é guardada em "top". */
+  html.rolagem-travada { overflow: hidden; }
+  html.rolagem-travada body {
+    position: fixed;
+    left: 0;
+    right: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+  html.sem-rolagem-suave { scroll-behavior: auto; }
+}
+
+/* ---------- 3. Fundo interativo (FundoInterativo.tsx) ---------- */
+@layer components {
+  .fundo {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: var(--color-preto);
+    contain: strict;
+  }
+
+  /* textura líquida (WebGL), renderizada em meia resolução e esticada pelo CSS */
+  .fundo__fluido {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100lvh;
+    display: block;
+  }
+  /* sem WebGL: degradê parado nas mesmas cores */
+  .fundo--estatico {
+    background:
+      radial-gradient(ellipse 70% 55% at 20% 18%, rgb(91 33 182 / 0.45), transparent 70%),
+      radial-gradient(ellipse 55% 45% at 85% 80%, rgb(190 18 60 / 0.2), transparent 70%),
+      linear-gradient(170deg, var(--color-preto), var(--color-roxo-noite) 60%, var(--color-preto));
+  }
+  /* véu escuro: segura o contraste do texto em cima do fluido (mais forte no centro, onde fica o texto) */
+  .fundo__veu {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 50% 50%, rgb(5 4 7 / 0.35), rgb(5 4 7 / 0.1) 75%);
+  }
+
+  /* a malha aparece mais nas bordas, como a cerca em volta do octógono (máscara parada) */
+  .fundo__mascara {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, rgb(0 0 0 / 0.35) 20%, #000 100%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, rgb(0 0 0 / 0.35) 20%, #000 100%);
+  }
+  .fundo__malha {
+    position: absolute;
+    inset: -120px;
+    background-image: var(--malha-cage);
+    will-change: transform;
+  }
+  .fundo__malha--grande {
+    background-image: var(--malha-cage-grande);
+  }
+  /* O granulado da página é um só: body::after (seção 2). */
+}
+
+/* ---------- 4. Componentes ---------- */
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: calc(1200px + 2 * var(--margem));
+    margin-inline: auto;
+    padding-inline: var(--margem);
+  }
+
+  .micro {
+    font-size: var(--text-micro);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-fumaca);
+  }
+
+  .rotulo {
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .sobretitulo {
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--color-roxo-neon);
+    margin-bottom: 0.5rem;
+  }
+
+  .titulo-secao {
+    font-family: var(--font-display);
+    font-size: var(--text-display-l);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .titulo-secao::after {
+    content: '';
+    display: block;
+    width: 64px;
+    height: 6px;
+    margin-top: 0.75rem;
+    background: var(--degrade-marra);
+  }
+
+  .grito { font-family: var(--font-display); text-transform: uppercase; }
+  .grito__hifen { color: var(--color-rosa); }
+  .grito__exclamacao { display: inline-block; transform: rotate(8deg); }
+
+  /* corte diagonal no topo (sobe da esquerda para a direita) + faixa de 8 px colada no corte */
+  .secao,
+  .destaque {
+    position: relative;
+    margin-top: calc(-1 * var(--corte));
+    clip-path: polygon(0 var(--corte), 100% 0, 100% 100%, 0 100%);
+  }
+  .secao {
+    padding-top: calc(var(--corte) + var(--secao-espaco));
+    padding-bottom: var(--secao-espaco);
+    scroll-margin-top: calc(var(--cabecalho-h) - var(--corte));
+    background-color: rgb(5 4 7 / 0.55); /* deixa o fundo interativo aparecer */
+  }
+  .secao::before,
+  .destaque::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--corte) + 8px);
+    background: var(--color-roxo);
+    clip-path: polygon(0 var(--corte), 100% 0, 100% 8px, 0 calc(var(--corte) + 8px));
+  }
+
+  /* Fotos tratadas: cinza meio rosado e CLARO (pedido do dono: sem cor viva, mas não tão escuro) + granulado */
+  .foto-tratada {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-lona);
+  }
+  .foto-tratada picture { display: contents; }
+  .foto-tratada img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.12) brightness(1.1);
+    transition: transform 300ms ease-out, filter 300ms ease-out;
+  }
+  .foto-tratada::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(165deg, var(--color-rosa) 0%, #C98BB0 55%, var(--color-roxo) 100%);
+    mix-blend-mode: multiply;
+    opacity: 0.38;
+    pointer-events: none;
+    transition: opacity var(--transicao);
+  }
+  .foto-tratada::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-image: var(--ruido);
+    opacity: 0.07;
+    pointer-events: none;
+  }
+  .foto-tratada--baixa::before { opacity: 0.24; }
+
+  /* Camadas decorativas por cima do fundo do bloco */
+  .com-malha::after,
+  .com-grao::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .com-malha::after { background-image: var(--malha-cage); opacity: 0.9; }
+  .com-grao::after { background-image: var(--ruido); }
+
+  /* Moldura com brilho girando (card estrela e foto do destaque) */
+  .moldura-brilho {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-rosa);
+  }
+  .moldura-brilho::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+    width: 200%;
+    aspect-ratio: 1;
+    margin: -100% 0 0 -100%;
+    background: var(--degrade-brilho);
+    will-change: transform;
+    animation: girar 6s linear infinite;
+  }
+
+  /* Pular link */
+  .pular-link {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 200;
+    padding: 0.75rem 1rem;
+    background: var(--color-rosa);
+    color: var(--color-preto);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .pular-link:focus { top: 1rem; }
+
+  /* Botões */
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.5rem;
+    border-radius: 2px;
+    font-family: var(--font-texto);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    line-height: 1.1;
+    text-align: center;
+    transition: background-color var(--transicao), color var(--transicao), box-shadow var(--transicao), transform var(--transicao), border-color var(--transicao), translate 300ms var(--ease-soco);
+    /* efeito magnético (Interacoes.tsx escreve --mag-x/--mag-y; só com mouse) */
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    translate: var(--mag-x, 0) var(--mag-y, 0);
+  }
+  /* preenchimento que desliza no hover (só transform) */
+  .botao::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 380ms var(--ease-soco);
+    pointer-events: none;
+  }
+  .botao--primario { background: var(--color-rosa); color: var(--color-preto); }
+  .botao--primario::before { background: var(--color-texto); }
+  .botao--primario:active { background: var(--color-rosa-sangue); color: var(--color-branco); box-shadow: none; transform: none; }
+  .botao--primario:active::before { transform: scaleX(0); }
+  .botao--fantasma { background: transparent; color: var(--color-texto); border: 2px solid var(--color-texto); }
+  .botao--fantasma::before { background: var(--color-rosa); }
+  .botao--fantasma:active { color: var(--color-preto); border-color: var(--color-rosa); }
+  .botao--fantasma:active::before { transform: scaleX(1); transition-duration: 120ms; }
+
+  /* setas que andam (no hover/foco do link ou botão em volta) */
+  .seta {
+    --sx: 5px;
+    --sy: 0px;
+    display: inline-block;
+  }
+  .seta--volta { --sx: -5px; }
+  .seta--cima { --sx: 0px; --sy: -5px; }
+  .seta--diag { --sx: 3px; --sy: -3px; }
+  a:focus-visible .seta,
+  a:active .seta { animation: andar 0.8s var(--ease-soco) infinite; }
+  .link-seta { transition: color var(--transicao); }
+  .link-seta:active { color: var(--color-rosa); }
+
+  /* cursor customizado (Interacoes.tsx): anel que segue o mouse; o cursor nativo continua visível */
+  .cursor-anel {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    z-index: 300;
+    pointer-events: none;
+  }
+  .cursor-anel__aro {
+    position: absolute;
+    left: -16px;
+    top: -16px;
+    display: block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--color-roxo-neon);
+    transition: border-color var(--transicao), background-color var(--transicao);
+  }
+  .cursor-anel__aro--sobre {
+    border-color: var(--color-rosa);
+    background-color: rgb(244 63 94 / 0.08);
+  }
+
+  /* letras em sequência (grafismos.tsx) */
+  .letras__palavra { display: inline-block; white-space: nowrap; }
+  .letras__letra { display: inline-block; }
+
+  /* conteúdo acima das camadas gráficas da seção */
+  .secao > .container-site,
+  .destaque > .container-site {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* texto gigante vazado passando atrás da seção */
+  .faixa-vazada {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+  .faixa-vazada__faixa { display: flex; width: max-content; }
+  .faixa-vazada__trilho {
+    display: flex;
+    flex-shrink: 0;
+    animation: rolar 70s linear infinite;
+  }
+  .faixa-vazada--inversa .faixa-vazada__trilho { animation-direction: reverse; animation-duration: 85s; }
+  .faixa-vazada__item {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 2.6rem + 11vw, 13rem);
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding-right: 0.4em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(167 139 250 / 0.16);
+  }
+  .faixa-vazada__item--cheio {
+    color: rgb(91 33 182 / 0.12);
+    -webkit-text-stroke: 0;
+  }
+
+  /* formas gráficas com parallax (o Motion escreve transform; a forma base usa as propriedades rotate/scale) */
+  .formas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .forma { position: absolute; display: block; }
+  .forma--losango {
+    border: 2px solid rgb(167 139 250 / 0.28);
+    rotate: 45deg;
+    animation: flutuar 9s ease-in-out infinite;
+  }
+  .forma--losango-cheio { background: var(--color-rosa); rotate: 45deg; opacity: 0.7; }
+  .forma--barras {
+    background: repeating-linear-gradient(-45deg, rgb(91 33 182 / 0.45) 0 6px, transparent 6px 16px);
+    opacity: 0.8;
+  }
+  .forma--corte { background: var(--degrade-marra); rotate: -6deg; opacity: 0.45; }
+  .forma--cruz {
+    background:
+      linear-gradient(var(--color-rosa), var(--color-rosa)) center / 100% 3px no-repeat,
+      linear-gradient(var(--color-rosa), var(--color-rosa)) center / 3px 100% no-repeat;
+    opacity: 0.6;
+  }
+
+  /* recorte diagonal que "risca" o topo da seção ao aparecer, com um brilho correndo */
+  .corte-animado {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: block;
+    height: calc(var(--corte) + 14px);
+    overflow: hidden;
+    pointer-events: none;
+    transform-origin: left center;
+    background: var(--color-rosa);
+    clip-path: polygon(0 calc(var(--corte) + 8px), 100% 8px, 100% 12px, 0 calc(var(--corte) + 12px));
+  }
+  .corte-animado--neon { background: var(--color-roxo-neon); }
+  .corte-animado__brilho {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 30%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.9), transparent);
+    transform: translateX(-100%);
+    animation: varrer-corte 6s ease-in-out 1.2s infinite;
+  }
+
+  /* "respiração" (card e foto do Gatti) */
+  .respira { animation: respirar 4.8s ease-in-out infinite; }
+
+  /* placar: número que pisca de vez em quando (só opacity) */
+  .placar { display: inline-block; animation: placar 9s linear 3s infinite; }
+  .placar--forte { animation-duration: 6s; animation-delay: 2.2s; }
+
+  /* Cabeçalho: fundo quase opaco, sem backdrop-filter */
+  .cabecalho {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    height: var(--cabecalho-h);
+    border-bottom: 1px solid var(--color-grade);
+  }
+  .cabecalho::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-preto);
+    opacity: 0.96;
+  }
+  .cabecalho__link-desktop {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-fumaca);
+    transition: color var(--transicao);
+  }
+  .cabecalho__link-desktop::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    height: 3px;
+    background: var(--degrade-marra);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transicao);
+  }
+  .cabecalho__link-desktop:hover,
+  .cabecalho__link-desktop[aria-current] { color: var(--color-texto); }
+  .cabecalho__link-desktop:hover::after,
+  .cabecalho__link-desktop[aria-current]::after { transform: scaleX(1); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 560px;
+    min-height: max(560px, 100svh);
+    display: flex;
+    align-items: flex-end;
+    /* translúcido: o holofote interativo do fundo aparece no hero */
+    background: linear-gradient(180deg, rgb(5 4 7 / 0) 0%, rgb(30 11 60 / 0.7) 100%);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero__foto { position: absolute; inset: 0; z-index: -2; }
+  .hero__foto.foto-tratada::after { opacity: 0.38; }
+  .hero__veu {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, rgb(5 4 7 / 0.85) 0%, rgb(5 4 7 / 0.85) 30%, rgb(5 4 7 / 0.6) 60%, rgb(5 4 7 / 0) 100%);
+    pointer-events: none;
+  }
+  .hero__tarja {
+    display: inline-block;
+    background: var(--color-rosa-sangue);
+    color: var(--color-branco);
+    padding: 0.25rem 0.75rem;
+    transform: rotate(-4deg);
+    transform-origin: left center;
+  }
+  .hero__grito {
+    display: inline-block;
+    font-size: 24px;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    background: var(--color-preto);
+    border: 2px solid var(--color-rosa);
+    padding: 0.5rem 1rem;
+  }
+
+  /* Logo (nome da equipe em duas linhas) */
+  .logo__barra {
+    position: absolute;
+    left: -4%;
+    top: 50%;
+    width: 82%;
+    height: 6px;
+    margin-top: -3px;
+    background: var(--color-roxo);
+    transform-origin: left center;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .logo__eco {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    z-index: -1;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-texto);
+    opacity: 0.6;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Ticker */
+  .ticker__faixa {
+    display: flex;
+    width: 110%;
+    margin-left: -5%;
+    height: 44px;
+    align-items: center;
+    background: var(--color-roxo);
+    transform: rotate(-2deg);
+    overflow: hidden;
+  }
+  .ticker__trilho {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    animation: rolar 30s linear infinite;
+  }
+  .ticker__faixa:hover .ticker__trilho,
+  .ticker:focus-within .ticker__trilho,
+  .ticker--pausado .ticker__trilho { animation-play-state: paused; }
+  .ticker__item {
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: 18px;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-branco);
+    white-space: nowrap;
+    padding-inline: 1rem;
+  }
+  .ticker__item::after {
+    content: '\2605' / ''; /* decorativa: o leitor de tela não lê "estrela" */
+    color: var(--color-rosa);
+    padding-left: 1rem;
+  }
+  /* hífen do grito: rosa sobre o roxo da faixa dava contraste 2,45 e sumia; na faixa ele fica da cor do texto */
+  .ticker__item .grito__hifen { color: inherit; }
+  .ticker__item--destaque {
+    background: var(--color-preto);
+    color: var(--color-rosa);
+    padding-block: 0.25rem;
+  }
+  .ticker__item--destaque::after { color: var(--color-rosa); }
+  @media (min-width: 60rem) {
+    .ticker__trilho { animation-duration: 24s; }
+  }
+
+  /* Destaque (Gatti) */
+  .destaque {
+    z-index: 2;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: calc(var(--corte) + 3rem);
+    padding-bottom: 3rem;
+    background:
+      radial-gradient(ellipse 70% 55% at 15% 35%, var(--luz-rosa), transparent 70%),
+      linear-gradient(160deg, rgb(30 11 60 / 0.95) 0%, rgb(5 4 7 / 0.92) 72%);
+  }
+  .destaque::before { background: var(--color-rosa); }
+  @media (min-width: 60rem) {
+    .destaque { padding-top: calc(var(--corte) + 4rem); padding-bottom: 4rem; }
+  }
+
+  /* Carimbo "TKO EM 11s" e faixa de título */
+  .carimbo {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 4;
+    font-family: var(--font-display);
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--color-preto);
+    padding: 0.5rem 0.75rem;
+    background: linear-gradient(225deg, transparent 8px, var(--color-rosa) 8px);
+    transform: rotate(-3deg);
+    box-shadow: 3px 3px 0 var(--color-roxo);
+  }
+  .faixa-titulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    background: linear-gradient(225deg, transparent 8px, var(--color-rosa) 8px);
+    color: var(--color-preto);
+    padding: 0.5rem 1rem 0.5rem 0.75rem;
+    transform: rotate(-2deg);
+    box-shadow: 4px 4px 0 var(--color-roxo);
+  }
+  .faixa-titulo__coroa { font-family: var(--font-texto); font-size: 1.1em; line-height: 1; }
+  .faixa-titulo--impacto {
+    background: linear-gradient(225deg, transparent 8px, var(--color-preto) 8px);
+    color: var(--color-rosa);
+    box-shadow: none;
+  }
+
+  /* Card de atleta */
+  .card-atleta__link {
+    position: relative;
+    display: block;
+    height: 100%;
+    aspect-ratio: 4 / 5;
+    background: var(--color-lona);
+    border: 1px solid var(--color-grade);
+    border-radius: 2px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--color-texto);
+    transition: transform var(--transicao), box-shadow var(--transicao), border-color var(--transicao);
+  }
+  .card-atleta__link:active { transform: scale(0.98); transition-duration: 100ms; }
+  .card-atleta__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 80%;
+    background: linear-gradient(0deg, rgb(5 4 7 / 0.9) 0%, rgb(5 4 7 / 0.9) 35%, rgb(5 4 7 / 0.6) 65%, rgb(5 4 7 / 0) 100%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .card-atleta__faixa {
+    position: absolute;
+    top: 18px;
+    left: -30px;
+    width: 120px;
+    height: 6px;
+    background: var(--color-roxo);
+    transform: rotate(-45deg);
+    z-index: 2;
+  }
+  .card-atleta__cartel {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 3;
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 1;
+    padding: 0.5rem 0.75rem;
+    background: linear-gradient(225deg, transparent 8px, rgb(5 4 7 / 0.9) 8px);
+    color: var(--color-texto);
+  }
+  .card-atleta__cartel--pendente {
+    font-family: var(--font-texto);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-roxo-neon);
+  }
+  .card-atleta__nome {
+    font-family: var(--font-display);
+    font-size: var(--text-display-m);
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  /* brilho que acompanha o mouse no card (posição via variáveis --mx/--my escritas pelo Motion) */
+  .card-atleta__brilho {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      radial-gradient(circle 130px at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.16), transparent 70%),
+      radial-gradient(circle 260px at var(--mx, 50%) var(--my, 50%), rgb(244 63 94 / 0.2), transparent 70%);
+    transition: opacity var(--transicao);
+  }
+  /* "saturação" dentro da paleta: a foto ganha um banho roxo→rosa (só opacity) */
+  .card-atleta__tinta {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--degrade-marra);
+    mix-blend-mode: soft-light;
+    opacity: 0;
+    transition: opacity 350ms ease-out;
+    /* só na parte de cima da foto: a metade de baixo, onde fica o texto, continua escura (contraste) */
+    -webkit-mask-image: linear-gradient(180deg, #000 25%, transparent 60%);
+    mask-image: linear-gradient(180deg, #000 25%, transparent 60%);
+  }
+  /* borda que acende em degradê, mais forte perto do cursor */
+  .card-atleta__borda {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    padding: 2px;
+    pointer-events: none;
+    background: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 50%), var(--color-rosa), var(--color-roxo) 60%, rgb(91 33 182 / 0.5));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 300ms ease-out;
+  }
+  .card-atleta__nome-caixa { display: block; max-width: 100%; }
+  .card-atleta__nome { transition: transform 350ms var(--ease-soco); }
+  .card-atleta__risco {
+    display: block;
+    width: min(100%, 9rem);
+    height: 4px;
+    margin-top: 6px;
+    background: var(--degrade-marra);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 400ms var(--ease-soco);
+  }
+  .card-atleta__link:active .card-atleta__risco { transform: scaleX(1); }
+  .card-atleta__link:active .card-atleta__tinta { opacity: 0.6; }
+  .card-atleta--estrela {
+    padding: 3px;
+    border-radius: 2px;
+    box-shadow: 8px 8px 0 var(--color-roxo);
+    height: 100%;
+  }
+  .card-atleta--estrela .card-atleta__link { border-color: transparent; }
+  .card-atleta--estrela .card-atleta__link:focus-visible { outline-offset: -6px; }
+  .card-atleta--estrela .card-atleta__faixa { background: var(--color-rosa); }
+
+  /* Etiquetas de estilo */
+  .etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 28px;
+    padding: 0 10px;
+    font-size: var(--text-micro);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--color-texto);
+    background: linear-gradient(45deg, transparent 5px, var(--color-roxo-noite) 5px);
+    border-left: 3px solid var(--color-roxo-neon);
+  }
+  .etiqueta--base {
+    background: linear-gradient(45deg, transparent 5px, var(--color-roxo) 5px);
+    color: var(--color-branco);
+  }
+  .etiqueta__anos {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    padding-left: 0.5rem;
+    border-left: 1px solid currentColor;
+  }
+  .etiqueta--pendente {
+    background: transparent;
+    color: var(--color-roxo-neon);
+    border: 2px dashed var(--color-roxo-neon);
+  }
+  .etiqueta--rosa {
+    background: linear-gradient(45deg, transparent 5px, var(--color-rosa) 5px);
+    color: var(--color-preto);
+    border-left-color: var(--color-preto);
+  }
+
+  /* Selos de resultado */
+  .selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 0 12px;
+    font-family: var(--font-display);
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .selo--vitoria {
+    background: linear-gradient(225deg, transparent 8px, var(--color-rosa) 8px);
+    color: var(--color-preto);
+    transform: rotate(-3deg);
+    box-shadow: 3px 3px 0 var(--color-roxo);
+  }
+  .selo--derrota,
+  .selo--empate {
+    background: linear-gradient(225deg, transparent 8px, var(--color-grade) 8px);
+    color: var(--color-texto);
+    border: 1px solid var(--color-cinza);
+  }
+  .selo--pendente {
+    background: transparent;
+    color: var(--color-roxo-neon);
+    border: 2px dashed var(--color-roxo-neon);
+  }
+  .selo--pequeno { min-height: 26px; font-size: 15px; padding: 0 10px; }
+
+  /* Fichas */
+  .ficha {
+    position: relative;
+    isolation: isolate;
+    scroll-margin-top: calc(var(--cabecalho-h) + 1rem);
+  }
+  .ficha__fundo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--color-lona);
+    clip-path: polygon(0 24px, 100% 0, 100% 100%, 0 100%);
+  }
+  .ficha--estrela .ficha__fundo {
+    background: radial-gradient(ellipse 80% 60% at 100% 0%, var(--luz-roxa), transparent 70%), var(--color-lona);
+  }
+  @media (min-width: 60rem) {
+    .ficha__fundo { clip-path: polygon(0 40px, 100% 0, 100% 100%, 0 100%); }
+  }
+  .ficha__numero {
+    font-family: var(--font-display);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-grade);
+    pointer-events: none;
+    user-select: none;
+  }
+  .ficha__bio {
+    position: relative;
+    padding-left: 3rem;
+    font-size: var(--text-body-l);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .ficha__bio::before {
+    content: '\201C';
+    position: absolute;
+    left: 0;
+    top: -0.15em;
+    font-family: var(--font-display);
+    font-style: normal;
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--color-roxo);
+  }
+  .ficha__titulo::before {
+    content: '\2605  ' / '';
+    font-style: normal;
+    color: var(--color-rosa);
+  }
+
+  /* Card de luta */
+  .luta {
+    background: var(--color-preto);
+    border-left: 4px solid var(--color-grade);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .luta { transition: transform 300ms var(--ease-soco), border-color var(--transicao); }
+  .luta--vitoria { border-left-color: var(--color-rosa); }
+
+  /* linhas da tabela "tale of the tape": acendem com um degradê que entra da esquerda */
+  .ficha__linha { position: relative; transition: border-color var(--transicao); }
+  .ficha__linha::before {
+    content: '';
+    position: absolute;
+    inset: 0 -0.75rem;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgb(91 33 182 / 0.4), rgb(244 63 94 / 0.12) 65%, transparent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 380ms var(--ease-soco);
+  }
+  .ficha__rotulo { transition: color var(--transicao); }
+  .ficha__valor { transition: transform 300ms var(--ease-soco); }
+  .ficha__linha:active::before { transform: scaleX(1); }
+
+  /* barras de anos de treino: um brilho corre por elas de vez em quando */
+  .tatame__trilho { position: relative; transform-origin: left center; transition: transform 300ms var(--ease-soco); }
+  .tatame__barra { position: relative; overflow: hidden; }
+  .tatame__barra::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+    transform: translateX(-100%);
+    animation: varrer 4.2s ease-in-out 1.5s infinite;
+  }
+  .tatame__linha:nth-child(2) .tatame__barra::after { animation-delay: 1.8s; }
+  .tatame__linha:nth-child(3) .tatame__barra::after { animation-delay: 2.1s; }
+  .tatame__linha:nth-child(4) .tatame__barra::after { animation-delay: 2.4s; }
+  .tatame__linha:nth-child(5) .tatame__barra::after { animation-delay: 2.7s; }
+  .tatame__rotulo { transition: color var(--transicao); }
+  .tatame__num { display: inline-block; transition: transform 300ms var(--ease-soco), color var(--transicao); }
+  .tatame__linha:active .tatame__trilho { transform: scaleY(1.6); }
+
+  /* selos que balançam (propriedade rotate: soma com o transform de base do selo) */
+  .selo:active { animation: balanco 0.6s ease-in-out; }
+  .luta--pendente { border-left: 4px dashed var(--color-roxo-neon); }
+  .luta--fantasma { border: 2px dashed var(--color-grade); border-left: 4px dashed var(--color-roxo-neon); background: transparent; }
+
+  /* Cartel */
+  .cartel__num--pendente {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-roxo-neon);
+  }
+
+  /* Bloco "11 SEGUNDOS" na ficha */
+  .impacto {
+    position: relative;
+    isolation: isolate;
+    background: var(--color-rosa);
+    color: var(--color-preto);
+    padding: 1.5rem 1.5rem 1rem;
+    margin: 0.5rem 8px 2rem 0;
+    transform: rotate(-2deg);
+    box-shadow: 8px 8px 0 var(--color-roxo);
+  }
+  .impacto.com-grao::after { opacity: 0.18; }
+
+  /* Ficha em construção */
+  .construcao__faixa {
+    margin: 1rem -2rem;
+    padding: 0.5rem 2rem;
+    background: var(--color-rosa-sangue);
+    color: var(--color-branco);
+    text-align: center;
+    transform: rotate(-4deg);
+  }
+
+  /* Links de redes */
+  .link-rede {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-roxo-neon);
+    text-decoration: none;
+    transition: color var(--transicao);
+  }
+  .link-rede:hover { color: var(--color-rosa); }
+  .link-rede__icone {
+    display: inline-flex;
+    transition: transform 600ms var(--ease-soco);
+  }
+  .link-rede:active .link-rede__icone--instagram { transform: rotate(1turn) scale(1.15); }
+  .link-rede:active .link-rede__icone--x { animation: saltar 0.5s var(--ease-soco); }
+
+  /* Mídia (repórter): cortes diagonais em cima e embaixo */
+  .midia {
+    background: linear-gradient(180deg, rgb(5 4 7 / 0.9), rgb(30 11 60 / 0.95));
+    clip-path: polygon(0 var(--corte), 100% 0, 100% calc(100% - var(--corte)), 0 100%);
+    padding-bottom: calc(var(--corte) + var(--secao-espaco));
+    isolation: isolate;
+  }
+
+  /* Rodapé */
+  .rodape {
+    position: relative;
+    z-index: 1;
+    margin-top: calc(-1 * var(--corte));
+    padding-top: calc(var(--corte) + var(--secao-espaco));
+    background: var(--color-preto);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .rodape.com-grao::after { opacity: 0.1; }
+  .rodape__gigante {
+    font-family: var(--font-display);
+    font-size: 24vw;
+    line-height: 0.8;
+    white-space: nowrap;
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--color-grade);
+    margin-bottom: -0.18em;
+    padding-left: var(--margem);
+    pointer-events: none;
+    user-select: none;
+  }
+  .rodape__gigante .grito__hifen { color: transparent; }
+
+  /* Página de privacidade (texto corrido) */
+  .legal h2 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 24px;
+    color: var(--color-rosa);
+    margin: 40px 0 0.75rem;
+    letter-spacing: 0.02em;
+  }
+  .legal p { margin-bottom: 1rem; }
+  .legal ul { padding-left: 20px; list-style: disc; }
+  .legal li { margin-bottom: 0.75rem; }
+  .legal a:not(.botao) { color: var(--color-roxo-neon); }
+
+  .aviso {
+    margin: calc(var(--cabecalho-h) + 1rem) var(--margem) 1rem;
+    padding: 1rem;
+    border: 2px dashed var(--color-roxo-neon);
+    color: var(--color-texto);
+  }
+}
+
+@keyframes girar { to { transform: rotate(1turn); } }
+@keyframes andar { 50% { transform: translate(var(--sx), var(--sy)); } }
+@keyframes varrer {
+  0% { transform: translateX(-100%); }
+  45%, 100% { transform: translateX(100%); }
+}
+@keyframes varrer-corte {
+  0% { transform: translateX(-100%); }
+  40%, 100% { transform: translateX(400%); }
+}
+@keyframes respirar { 50% { scale: 1.018; } }
+@keyframes flutuar { 50% { scale: 1.14; } }
+@keyframes placar {
+  0%, 90%, 92%, 94.5%, 100% { opacity: 1; }
+  91% { opacity: 0.35; }
+  93.5% { opacity: 0.55; }
+}
+@keyframes balanco {
+  25% { rotate: 7deg; }
+  50% { rotate: -6deg; }
+  75% { rotate: 3deg; }
+}
+@keyframes saltar {
+  40% { transform: translateY(-7px) rotate(-10deg); }
+  70% { transform: translateY(1px); }
+}
+@keyframes pulsar { 50% { transform: scaleY(1.7); } }
+@keyframes rolar {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* ---------- 5. Hover completo só com ponteiro fino ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .card-atleta__ver { opacity: 0; transform: translateY(4px); transition: opacity var(--transicao), transform var(--transicao); }
+
+  .card-atleta__link:hover,
+  .card-atleta__link:focus-visible {
+    border-color: transparent;
+    box-shadow: 6px 6px 0 var(--color-roxo);
+  }
+  .card-atleta__link:hover .card-atleta__borda,
+  .card-atleta__link:focus-visible .card-atleta__borda { opacity: 1; }
+  .card-atleta__link:hover .card-atleta__tinta,
+  .card-atleta__link:focus-visible .card-atleta__tinta { opacity: 0.5; }
+  .card-atleta__link:hover .card-atleta__nome,
+  .card-atleta__link:focus-visible .card-atleta__nome { transform: translateX(6px); }
+  .card-atleta__link:hover .card-atleta__risco,
+  .card-atleta__link:focus-visible .card-atleta__risco { transform: scaleX(1); }
+  .card-atleta__link:hover .seta { animation: andar 0.8s var(--ease-soco) infinite; }
+  .card-atleta__link:hover .selo { animation: balanco 0.6s ease-in-out; }
+  .card-atleta__link:hover .card-atleta__faixa { transform: rotate(-45deg) translateX(12px); }
+  .card-atleta__faixa { transition: transform 400ms var(--ease-soco); }
+
+  /* botões: o preenchimento entra deslizando da esquerda; seta anda */
+  .botao:hover::before { transform: scaleX(1); transform-origin: left center; }
+  .botao--fantasma:hover { border-color: var(--color-rosa); color: var(--color-preto); }
+  a:hover .seta,
+  button:hover .seta { animation: andar 0.8s var(--ease-soco) infinite; }
+  .link-seta:hover { color: var(--color-rosa); }
+
+  /* títulos de seção: a barra de baixo estica */
+  .titulo-secao::after { transition: transform 400ms var(--ease-soco); transform-origin: left center; }
+  .titulo-secao:hover::after { transform: scaleX(2.2); }
+
+  /* fichas */
+  .ficha__linha:hover { border-bottom-color: var(--color-rosa); }
+  .ficha__linha:hover::before { transform: scaleX(1); }
+  .ficha__linha:hover .ficha__rotulo { color: var(--color-roxo-neon); }
+  .ficha__linha:hover .ficha__valor { transform: translateX(-6px); }
+  .tatame__linha:hover .tatame__trilho { animation: pulsar 0.9s ease-in-out infinite; }
+  .tatame__linha:hover .tatame__barra::after { animation-duration: 1.1s; animation-delay: 0s; }
+  .tatame__linha:hover .tatame__rotulo { color: var(--color-texto); }
+  .tatame__linha:hover .tatame__num { color: var(--color-rosa); transform: scale(1.2); }
+  .selo:hover { animation: balanco 0.6s ease-in-out; }
+  .luta:hover { transform: translateX(6px); border-left-color: var(--color-rosa); }
+  .luta--pendente:hover { border-left-color: var(--color-roxo-neon); }
+  .ficha__midia .foto-tratada img { transition: transform 600ms var(--ease-soco); }
+  .ficha__midia:hover .foto-tratada img { transform: scale(1.05); filter: grayscale(1) contrast(1.15) brightness(1.2); }
+  .ficha__midia:hover .foto-tratada::after { opacity: 0.45; }
+  .etiqueta { transition: transform 250ms var(--ease-soco); }
+  .etiqueta:hover { transform: translateY(-3px) rotate(-2deg); }
+
+  /* redes: o ícone gira (Instagram) ou salta (X) */
+  .link-rede:hover .link-rede__icone--instagram { transform: rotate(1turn) scale(1.15); }
+  .link-rede:hover .link-rede__icone--x { animation: saltar 0.5s var(--ease-soco); }
+  .card-atleta--estrela .card-atleta__link:hover,
+  .card-atleta--estrela .card-atleta__link:focus-visible { border-color: transparent; box-shadow: none; }
+  .card-atleta--estrela:hover,
+  .card-atleta--estrela:focus-within { box-shadow: 11px 11px 0 var(--color-roxo); }
+
+  .card-atleta__link:hover .card-atleta__ver,
+  .card-atleta__link:focus-visible .card-atleta__ver { opacity: 1; transform: none; }
+  .card-atleta__link:hover .foto-tratada img,
+  .card-atleta__link:focus-visible .foto-tratada img { transform: scale(1.05); filter: grayscale(1) contrast(1.15) brightness(1.2); }
+  .card-atleta__link:hover .foto-tratada::after,
+  .card-atleta__link:focus-visible .foto-tratada::after { opacity: 0.35; }
+  .card-atleta__link:hover .card-atleta__brilho { opacity: 1; }
+
+  .botao--primario:hover {
+    box-shadow: 4px 4px 0 var(--color-roxo);
+    transform: translate(-2px, -2px);
+  }
+}
+
+/* ---------- 6. Movimento reduzido: tudo parado ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .moldura-brilho::before { animation: none !important; }
+  .ticker__faixa { height: auto; flex-wrap: wrap; padding-block: 0.5rem; }
+  .ticker__trilho { animation: none !important; flex-wrap: wrap; flex-shrink: 1; row-gap: 0.5rem; padding-inline: 5%; }
+  .ticker__trilho--copia { display: none; }
+  .card-atleta__link:hover .foto-tratada img,
+  .card-atleta__link:focus-visible .foto-tratada img,
+  .ficha__midia:hover .foto-tratada img { transform: none; }
+  /* rodada 3: tudo o que roda sozinho fica parado */
+  .faixa-vazada__trilho,
+  .forma,
+  .corte-animado__brilho,
+  .respira,
+  .placar,
+  .tatame__barra::after,
+  .seta,
+  .selo,
+  .link-rede__icone,
+  .tatame__trilho { animation: none !important; }
+  .corte-animado__brilho,
+  .tatame__barra::after { display: none; }
+  .botao { translate: none; }
+}

@@ -1,0 +1,20 @@
+# Cabeçalhos de segurança (Netlify / Cloudflare Pages). Este arquivo vai para dist/ no build.
+# A CSP aqui é a mesma da <meta> que o vite.config.ts injeta no build, mais frame-ancestors (que não funciona em <meta>).
+# Se trocar a CSP, troque nos DOIS lugares: o navegador aplica as duas e vale a mais restritiva.
+# Versão React: as fontes (Anton e Barlow) são auto-hospedadas (@fontsource), então não há mais Google Fonts:
+# style-src e font-src ficam só com 'self'. Nenhum 'unsafe-inline' em script nem em style.
+# Permissions-Policy: accelerometer e gyroscope liberados só para o próprio site ('self'), porque o fundo interativo
+# usa a inclinação do celular (deviceorientation). Nada de pedir permissão ao visitante.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; media-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=(), browsing-topics=()
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+
+# Arquivos com hash no nome (gerados pelo Vite) podem ficar em cache por 1 ano.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

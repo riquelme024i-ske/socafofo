@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- EXCEÇÃO APROVADA à regra "nome só em EQUIPE.nome" (src/data/dados.ts): <title> e og:title são metadados
+         estáticos e os robôs de prévia (WhatsApp, Instagram, X) não rodam JS. Se o nome mudar, trocar aqui também. -->
+    <title>Atletas | SOCA FOFO</title>
+    <meta name="description" content="Conheça os atletas da equipe que luta no Money Moicano MMA e no Contender Crimes: estilos, cartel e lutas." />
+    <meta name="theme-color" content="#050407" />
+    <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Atletas | SOCA FOFO" />
+    <meta property="og:description" content="Conheça os atletas da equipe que luta no Money Moicano MMA e no Contender Crimes: estilos, cartel e lutas." />
+    <!-- Endereço final no Netlify. Se o nome do site mudar, trocar nestas linhas. -->
+    <link rel="canonical" href="https://socafofo.netlify.app/" />
+    <meta property="og:url" content="https://socafofo.netlify.app/" />
+    <meta property="og:site_name" content="SOCA FOFO" />
+    <meta property="og:image" content="https://socafofo.netlify.app/img/gatti.jpg" />
+    <meta property="og:image:alt" content="Henrique &quot;Mortal&quot; Gatti, O Maior Soca Fofo, gritando no cage" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Mesma foto e mesmos tamanhos do hero (src/components/Hero.tsx e src/lib/imagens.ts). -->
+    <link rel="preload" as="image" type="image/webp" imagesrcset="/img/riquelme-480.webp 480w, /img/riquelme-810.webp 810w" imagesizes="(min-width: 80rem) 58vw, (min-width: 60rem) 60vw, 100vw" fetchpriority="high" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript><p class="aviso">Ative o JavaScript para ver os atletas.</p></noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
