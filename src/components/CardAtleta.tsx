@@ -90,22 +90,23 @@ export default function CardAtleta({ atleta, indice }: CardAtletaProps) {
   }
 
   // Grade (design.md 5.4): celular 1 coluna; tablet 2 colunas (líder e estrela em largura total);
-  // desktop 12 colunas (líder 8 x 2 linhas, estrela 4 x 2 linhas, demais 6); largo: demais 3.
-  const colunas = lider
-    ? 'tablet:col-span-2 desktop:col-span-8 desktop:row-span-2'
-    : estrela
-      ? 'tablet:col-span-2 desktop:col-span-4 desktop:row-span-2'
+  // desktop 12 colunas (estrela 7 x 2 linhas, líder 5 x 2 linhas, demais 6); largo: demais 3.
+  // O Gatti (estrela) é o maior card: regra do dono ("O MAIOR SOCA FOFO", com destaque).
+  const colunas = estrela
+    ? 'tablet:col-span-2 desktop:col-span-7 desktop:row-span-2'
+    : lider
+      ? 'tablet:col-span-2 desktop:col-span-5 desktop:row-span-2'
       : 'desktop:col-span-6 largo:col-span-3'
-  const proporcao = lider
+  const proporcao = estrela
     ? 'aspect-[4/5] tablet:aspect-[16/10] desktop:aspect-auto'
-    : estrela
+    : lider
       ? 'aspect-[3/4] tablet:aspect-[16/10] desktop:aspect-[2/3]'
       : 'aspect-[4/5] desktop:aspect-[4/3] largo:aspect-[4/5]'
   // Largura aproximada da foto em cada ponto de quebra (container de até 1200 px), para o srcset WebP.
-  const tamanhosFoto = lider
-    ? '(min-width: 60rem) 800px, 100vw'
-    : estrela
-      ? '(min-width: 60rem) 400px, 100vw'
+  const tamanhosFoto = estrela
+    ? '(min-width: 60rem) 700px, 100vw'
+    : lider
+      ? '(min-width: 60rem) 500px, 100vw'
       : '(min-width: 80rem) 300px, (min-width: 60rem) 600px, (min-width: 37.5rem) 50vw, 100vw'
   const tamanhoNome = estrela
     ? 'text-[clamp(2.25rem,1.5rem+2vw,3.25rem)]'

@@ -84,7 +84,9 @@ export default function DestaqueGatti() {
             </p>
           )}
           {luta?.adversario && <Adversario nome={luta.adversario} />}
-          {atleta.destaque && <p className="micro mb-2">{atleta.destaque}</p>}
+          {atleta.destaque && (
+            <p className="mb-2 font-display text-2xl uppercase leading-tight text-rosa desktop:text-3xl">{atleta.destaque}</p>
+          )}
           <a className="botao botao--primario" href={`#${idFicha(atleta)}`}>
             <ConteudoVerFicha atleta={atleta} />
           </a>

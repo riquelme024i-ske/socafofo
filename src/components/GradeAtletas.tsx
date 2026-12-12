@@ -1,5 +1,6 @@
-/* Seção "O card": grade com todos os atletas (ordem de dados.ts: líder primeiro, depois o Gatti). */
+/* Seção "O card": grade com todos os atletas. O Gatti (estrela) abre a grade; o resto segue a ordem de dados.ts. */
 import { ATLETAS } from '../data/dados'
+import { ehEstrela } from '../lib/regras'
 import { TEXTOS } from '../lib/textos'
 import CardAtleta from './CardAtleta'
 import { CorteAnimado, FaixaVazada, Formas, LetrasEmSequencia } from './grafismos'
@@ -27,7 +28,7 @@ export default function GradeAtletas() {
           <LetrasEmSequencia texto={TEXTOS.tituloAtletas} />
         </h2>
         <ul className="grid grid-cols-1 gap-4 tablet:grid-cols-2 desktop:grid-cols-12 desktop:gap-6">
-          {ATLETAS.map((atleta, i) => (
+          {[...ATLETAS.filter(ehEstrela), ...ATLETAS.filter((a) => !ehEstrela(a))].map((atleta, i) => (
             <CardAtleta key={atleta.id} atleta={atleta} indice={i} />
           ))}
         </ul>
