@@ -298,7 +298,7 @@ export const ATLETAS: Atleta[] = [
     revanche: null,
     tituloEquipe: null,
     redes: [{ rede: 'instagram', usuario: 'billyboxta', url: 'https://www.instagram.com/billyboxta/' }],
-    // Dono, 12/12/2026: Billy e Strickland lutaram entre si no Contender Crimes 2. Resultado pelos cartéis (Billy 0-1-0, Strickland 1-0-0).
+    // Dono, 12/12/2026: Billy e Strickland lutaram entre si no Contender Crimes 2. Vitória do Strickland (confirmada pelo dono).
     lutas: [
       {
         evento: 'Contender Crimes 2',
@@ -340,16 +340,16 @@ export const ATLETAS: Atleta[] = [
     revanche: 'equipe do Poço',
     tituloEquipe: null,
     redes: [{ rede: 'instagram', usuario: 'renan_petista', url: 'https://www.instagram.com/renan_petista/' }],
-    // Dono, 12/12/2026 (por voz): as duas derrotas do cartel 0-2-0 foram no Contender Crimes 1 (adversário que ele não lembra) e no 2 (contra o Kazu).
+    // Dono, 12/12/2026 (por voz): as duas derrotas do cartel 0-2-0 foram no Contender Crimes 1 (adversário que ele não lembra) e no 2 (contra o Kazzu, por decisão).
     lutas: [
       {
         evento: 'Contender Crimes 2',
         data: '2026-10-01',
         local: null,
         categoria: null,
-        adversario: 'Kazu',
+        adversario: 'Kazzu',
         resultado: 'derrota',
-        metodo: null,
+        metodo: 'Decisão',
         round: null,
         tempo: null,
         nota: null,
@@ -395,7 +395,7 @@ export const ATLETAS: Atleta[] = [
     revanche: null,
     tituloEquipe: null,
     redes: [{ rede: 'instagram', usuario: 'stricklandsurdo', url: 'https://www.instagram.com/stricklandsurdo/' }],
-    // Dono, 12/12/2026: Strickland e Billy lutaram entre si no Contender Crimes 2. Resultado pelos cartéis (Strickland 1-0-0, Billy 0-1-0).
+    // Dono, 12/12/2026: Strickland e Billy lutaram entre si no Contender Crimes 2. Vitória do Strickland (confirmada pelo dono).
     lutas: [
       {
         evento: 'Contender Crimes 2',
