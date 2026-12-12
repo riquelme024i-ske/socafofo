@@ -8,8 +8,8 @@
  *  3. Ao rolar a página, o "riacho" corre junto (o campo desliza com a rolagem).
  *  4. Malha do octógono discreta (CSS) com parallax ao rolar, e um véu escuro para o texto ficar legível.
  *  (O granulado fino é o body::after do index.css; o shader só põe um pontilhado leve contra o degradê em faixas.)
- * Desempenho: renderiza em meia resolução (0,4 no toque), escala com CSS, teto de dpr 1.5, pausa com a aba
- * oculta, 30 qps em tela de toque. Sem WebGL: degradê estático em CSS (.fundo--estatico).
+ * Desempenho: renderiza a 0,4 da resolução, escala com CSS, teto de dpr 1.5, pausa com a aba
+ * oculta, 30 qps e 4 oitavas em qualquer tela. Sem WebGL: degradê estático em CSS (.fundo--estatico).
  * Com prefers-reduced-motion: um único quadro parado (redesenhado só ao mudar o tamanho).
  * CSP: script-src 'self' basta (os shaders são strings do bundle; WebGL não usa eval).
  */
@@ -20,14 +20,14 @@ const N_PONTOS = 14 // posições guardadas do rastro do cursor
 const VIDA_RASTRO = 1.1 // segundos até o rastro cair para ~37%
 const TILE_MALHA = 40 // mesmo tamanho do ladrilho --malha-cage
 const TILE_MALHA_GRANDE = 120 // mesmo tamanho do ladrilho --malha-cage-grande
-const QUADRO_TOQUE_MS = 1000 / 30 // tela de toque: 30 qps
+const QUADRO_TOQUE_MS = 1000 / 30 // 30 qps (toque e desktop: o fundo é lento, não precisa de mais)
 
 const VERTEX = `
 attribute vec2 a_pos;
 void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
 `
 
-/** Fragment shader. OCT (oitavas do ruído) entra por #define: 5 no desktop, 4 no toque. */
+/** Fragment shader. OCT (oitavas do ruído) entra por #define (4 em qualquer tela, para ficar leve). */
 function fragment(oitavas: number): string {
   return `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -181,8 +181,7 @@ export default function FundoInterativo() {
       powerPreference: 'low-power',
     }
     const gl = (canvas.getContext('webgl', opcoesGl) ?? canvas.getContext('experimental-webgl', opcoesGl)) as WebGLRenderingContext | null
-    const toque = window.matchMedia('(pointer: coarse)').matches
-    const prog = gl ? criarPrograma(gl, toque ? 4 : 5) : null
+    const prog = gl ? criarPrograma(gl, 4) : null
     if (!gl || !prog) {
       setSemWebgl(true)
       return
@@ -202,7 +201,7 @@ export default function FundoInterativo() {
     const uForca = gl.getUniformLocation(prog, 'u_forca')
     const uCursor = gl.getUniformLocation(prog, 'u_cursor')
 
-    const escala = toque ? 0.4 : 0.5 // fração da resolução da tela (o CSS estica)
+    const escala = 0.4 // fração da resolução da tela (o CSS estica)
     const pts: Ponto[] = []
     const arrPts = new Float32Array(N_PONTOS * 4)
     const arrForca = new Float32Array(N_PONTOS)
@@ -264,7 +263,7 @@ export default function FundoInterativo() {
 
     const passo = (agora: number) => {
       raf = requestAnimationFrame(passo)
-      if (toque && ultimoQuadro && agora - ultimoQuadro < QUADRO_TOQUE_MS - 2) return
+      if (ultimoQuadro && agora - ultimoQuadro < QUADRO_TOQUE_MS - 2) return
       ultimoQuadro = agora
       desenhar(agora)
     }

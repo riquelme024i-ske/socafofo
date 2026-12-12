@@ -411,32 +411,6 @@
   .link-seta { transition: color var(--transicao); }
   .link-seta:active { color: var(--color-rosa); }
 
-  /* cursor customizado (Interacoes.tsx): anel que segue o mouse; o cursor nativo continua visível */
-  .cursor-anel {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 0;
-    height: 0;
-    z-index: 300;
-    pointer-events: none;
-  }
-  .cursor-anel__aro {
-    position: absolute;
-    left: -16px;
-    top: -16px;
-    display: block;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 2px solid var(--color-roxo-neon);
-    transition: border-color var(--transicao), background-color var(--transicao);
-  }
-  .cursor-anel__aro--sobre {
-    border-color: var(--color-rosa);
-    background-color: rgb(244 63 94 / 0.08);
-  }
-
   /* letras em sequência (grafismos.tsx) */
   .letras__palavra { display: inline-block; white-space: nowrap; }
   .letras__letra { display: inline-block; }
