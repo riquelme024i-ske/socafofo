@@ -501,7 +501,7 @@ export const ATLETAS: Atleta[] = [
     },
     cidade: 'Fortaleza',
     uf: 'CE',
-    alturaCm: null,
+    alturaCm: 181,
     estilos: ['Kickboxing'],
     anosTreino: null,
     cartel: { vitorias: 0, derrotas: 1, empates: 0, tipo: 'amador', nota: 'no MMA' },
