@@ -68,6 +68,8 @@ export interface Atleta {
   estilos: string[]
   anosTreino: Record<string, number> | null
   cartel: Cartel | null
+  /** Cartel em outras modalidades (ex.: Kickboxing), separado do MMA. */
+  outrosCarteis?: { modalidade: string; cartel: string }[]
   bio: string | null
   titulos: string[]
   destaque: string | null
@@ -110,7 +112,7 @@ export interface Equipe {
 export const EQUIPE: Equipe = {
   nome: 'SOCA FOFO',
   slogan: 'Metade do nome é fofo. A outra metade bate.',
-  descricao: 'A equipe do Riquelme “Nada Fofo” no Money Moicano MMA e no Contender Crimes.',
+  descricao: 'A nossa equipe no Money Moicano MMA, no Contender Crimes e onde mais tiver cage.',
   lider: 'riquelme',
   eventos: ['Money Moicano MMA', 'Contender Crimes'],
   // Agenda do ticker (atletas.md, "Contexto dos eventos"). data: 'AAAA-MM-DD', 'AAAA-MM' ou null (= em breve).
@@ -127,7 +129,7 @@ export const EQUIPE: Equipe = {
       id: 'lemmos',
       nome: 'Lemos',
       funcao: 'Repórter de MMA',
-      // Perfil oficial do evento (moneymoicanomma.com.br/lutadores/jose-lemos-neto), _info/pesquisa-atletas-2.md.
+      // Cidade confirmada pelo dono em 12/12/2026 (_info/atletas.md).
       cidade: 'Curitiba',
       uf: 'PR',
       nota: 'O cinturão é réplica. A marra é original.',
@@ -480,6 +482,49 @@ export const ATLETAS: Atleta[] = [
         tempo: null,
         nota: null,
         fonte: null,
+      },
+    ],
+  },
+  {
+    // Adicionado pelo dono em 15/12/2026 (nome, Instagram e carteis). Luta: Sherdog. Cidade: Tapology.
+    id: 'gabriel',
+    nome: 'Gabriel Nunes',
+    apelido: 'The Hunter',
+    alcunha: null,
+    lider: false,
+    foto: {
+      src: 'img/gabriel.jpg',
+      alt: 'Gabriel "The Hunter" Nunes no cage, de luvas pretas e calção preto',
+      largura: 960,
+      altura: 1299,
+      foco: '50% 15%',
+    },
+    cidade: 'Fortaleza',
+    uf: 'CE',
+    alturaCm: null,
+    estilos: ['Kickboxing'],
+    anosTreino: null,
+    cartel: { vitorias: 0, derrotas: 1, empates: 0, tipo: 'amador', nota: 'no MMA' },
+    outrosCarteis: [{ modalidade: 'Kickboxing', cartel: '2-1' }],
+    bio: null,
+    titulos: [],
+    destaque: null,
+    revanche: null,
+    tituloEquipe: null,
+    redes: [{ rede: 'instagram', usuario: 'gabzftr', url: 'https://www.instagram.com/gabzftr/' }],
+    lutas: [
+      {
+        evento: 'Acesso MMA 15',
+        data: '2026-11-07',
+        local: 'Complexo Crocobeach, Fortaleza',
+        categoria: 'Peso-pena',
+        adversario: 'Caio "Machine"',
+        resultado: 'derrota',
+        metodo: 'Finalização (guilhotina)',
+        round: 1,
+        tempo: '0:40',
+        nota: null,
+        fonte: 'https://www.sherdog.com/events/Acesso-MMA-Acesso-MMA-15-115309',
       },
     ],
   },

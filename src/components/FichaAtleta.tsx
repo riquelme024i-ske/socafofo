@@ -146,6 +146,9 @@ function Tabela({ atleta, cartelNaLinha }: { atleta: Atleta; cartelNaLinha: bool
       ) : cartelNaLinha ? (
         <LinhaTabela rotulo="Cartel" valor={TEXTOS.cartelLinha} pendente />
       ) : null}
+      {atleta.outrosCarteis?.map((outro) => (
+        <LinhaTabela key={outro.modalidade} rotulo={`Cartel ${outro.modalidade}`} valor={outro.cartel} />
+      ))}
     </dl>
   )
 }
